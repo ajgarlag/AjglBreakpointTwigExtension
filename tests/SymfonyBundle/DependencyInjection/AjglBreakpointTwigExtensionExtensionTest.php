@@ -40,6 +40,6 @@ final class AjglBreakpointTwigExtensionExtensionTest extends TestCase
             BreakpointExtension::class,
             $definition->getClass()
         );
-        $this->assertNotNull($definition->getTag('twig.extension'));
+        $this->assertNotEmpty($definition->getTag('twig.extension'));
     }
 }

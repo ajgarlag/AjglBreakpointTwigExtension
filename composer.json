@@ -23,9 +23,11 @@
     },
     "minimum-stability": "dev",
     "require-dev": {
-        "composer/xdebug-handler": "^3.0",
-        "php-cs-fixer/shim": "^3.90",
+        "composer/xdebug-handler": "^3.1",
+        "php-cs-fixer/shim": "^3.95",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^11.5 || ^12.5",
+        "rector/rector": "^2.9",
         "symfony/framework-bundle": "^5.4 || ^6.4 || ^7.4 || ^8.1",
         "symfony/twig-bundle": "^5.4 || ^6.4 || ^7.4 || ^8.1"
     },

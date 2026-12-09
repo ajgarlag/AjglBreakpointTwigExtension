@@ -1,0 +1,134 @@
+name: ci
+
+on:
+    pull_request: ~
+    push: ~
+    schedule:
+        # Do not make it the first of the month and/or midnight since it is a very busy time
+        - cron: '03 11 14 * *'
+    workflow_dispatch: ~
+
+jobs:
+    tests:
+        name: PHP ${{ matrix.php }} - Symfony ${{ matrix.symfony }}
+        runs-on: ubuntu-latest
+        continue-on-error: ${{ matrix.experimental }}
+
+        strategy:
+            matrix:
+                php: ['8.2', '8.3', '8.4', '8.5', '8.6']
+                symfony: ['5.4.*', '6.4.*', '7.4.*', '8.1.*', '8.2.*']
+                dependency-versions: ['highest']
+                composer-stable: ['1']
+                experimental: [false]
+                include:
+                    -   php: '8.2'
+                        symfony: '5.4.*'
+                        dependency-versions: 'lowest'
+                        experimental: false
+                    -   php: 'latest'
+                        symfony: '8.3.*'
+                        dependency-versions: 'highest'
+                        composer-stable: '0'
+                        experimental: true
+                exclude:
+                    -   php: '8.2'
+                        symfony: '8.1.*'
+                    -   php: '8.3'
+                        symfony: '8.1.*'
+                    -   php: '8.2'
+                        symfony: '8.2.*'
+                    -   php: '8.3'
+                        symfony: '8.2.*'
+        steps:
+            -   name: checkout
+                uses: actions/checkout@v7
+
+            -   name: set up php
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: ${{ matrix.php }}
+                    tools: composer, flex
+
+            -   name: enable Symfony Flex plugin
+                run: composer global config --no-interaction allow-plugins.symfony/flex true
+
+            -   name: install composer dependencies
+                env:
+                    SYMFONY_REQUIRE: ${{ matrix.symfony }}
+                    COMPOSER_PREFER_STABLE: ${{ matrix.composer-stable }}
+                uses: ramsey/composer-install@v4
+                with:
+                    dependency-versions: ${{ matrix.dependency-versions }}
+
+            -   name: run tests
+                run: vendor/bin/phpunit --colors=always || ${{ matrix.experimental }}
+
+    sa:
+        name: Static analysis
+        runs-on: ubuntu-latest
+        steps:
+            -   name: checkout
+                uses: actions/checkout@v7
+
+            -   name: set up php
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.6'
+                    tools: composer
+
+            -   name: install composer dependencies
+                env:
+                    COMPOSER_PREFER_STABLE: '1'
+                uses: ramsey/composer-install@v4
+                with:
+                    dependency-versions: 'highest'
+
+            -   name: run static analysis
+                run: vendor/bin/phpstan --ansi
+
+    cs:
+        name: Coding standards
+        runs-on: ubuntu-latest
+        steps:
+            -   name: checkout
+                uses: actions/checkout@v7
+
+            -   name: set up php
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.5'
+                    tools: composer
+
+            -   name: install composer dependencies
+                env:
+                    COMPOSER_PREFER_STABLE: '1'
+                uses: ramsey/composer-install@v4
+                with:
+                    dependency-versions: 'highest'
+
+            -   name: check coding standards
+                run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
+
+    ar:
+        name: Automated refactorings
+        runs-on: ubuntu-latest
+        steps:
+            -   name: checkout
+                uses: actions/checkout@v7
+
+            -   name: set up php
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.2'
+                    tools: composer
+
+            -   name: install composer dependencies
+                env:
+                    COMPOSER_PREFER_STABLE: '1'
+                uses: ramsey/composer-install@v4
+                with:
+                    dependency-versions: 'lowest'
+
+            -   name: check automated refactorings
+                run: vendor/bin/rector --dry-run --ansi
