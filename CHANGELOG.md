@@ -127,7 +127,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Add `breakpoint` function
 
 
-[unreleased]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.7...master
+[unreleased]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.7...HEAD
 [0.4.7]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.6...0.4.7
 [0.4.6]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.5...0.4.6
 [0.4.5]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.4...0.4.5
