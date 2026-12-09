@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased][unreleased]
 
+## [0.4.7] - 2026-12-09
+
 ### Added
 - Add support for Symfony 8.2
 - Add support for PHP 8.6
@@ -125,7 +127,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Add `breakpoint` function
 
 
-[unreleased]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.6...master
+[unreleased]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.7...master
+[0.4.7]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.6...0.4.7
 [0.4.6]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.5...0.4.6
 [0.4.5]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.4...0.4.5
 [0.4.4]: https://github.com/ajgarlag/AjglBreakpointTwigExtension/compare/0.4.3...0.4.4
