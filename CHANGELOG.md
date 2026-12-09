@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased][unreleased]
 
+### Added
+- Add support for Symfony 8.2
+
 ### Removed
 - Drop support for Symfony 8.0
 
