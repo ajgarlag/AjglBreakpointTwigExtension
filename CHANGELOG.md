@@ -6,6 +6,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 - Add support for Symfony 8.2
+- Add support for PHP 8.6
 
 ### Removed
 - Drop support for Symfony 8.0
