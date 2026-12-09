@@ -36,10 +36,10 @@ final class BreakpointExtension extends AbstractExtension
         ];
     }
 
-    public function setBreakpoint(Environment $environment, $context): string
+    public function setBreakpoint(Environment $environment, mixed $context): string
     {
         if ($this->isXdebugActive()) {
-            $arguments = array_slice(func_get_args(), 2);
+            $arguments = array_slice(func_get_args(), 2); // @phpstan-ignore variable.unused
             xdebug_break();
         }
 
